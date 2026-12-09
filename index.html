@@ -745,6 +745,7 @@
   }
 
   .hidden { display: none !important; }
+  .print-only { display: none; }
 
   @media (max-width: 760px) {
     .kpi-grid { grid-template-columns: repeat(2, 1fr); }
@@ -753,13 +754,101 @@
   }
 
   @media print {
-    @page { size: A4 landscape; margin: 8mm; }
-    body { background: #fff; }
-    header.topbar, .quick-grid-panel, .tabs-bar, .no-print, .modal-backdrop { display: none !important; }
-    main { max-width: 100%; margin: 0; padding: 0; }
-    .summary-card, .grid-card, .notes-card { box-shadow: none; border-color: #94a3b8; }
-    table.tt-grid { min-width: 0; font-size: 0.68rem; }
-    table.tt-grid th.col-time, table.tt-grid td.col-time { position: static; }
+    @page { size: A4 landscape; margin: 5mm 6mm; }
+    body { background: #fff; font-size: 7pt; }
+    header.topbar, .quick-grid-panel, .tabs-bar, .summary-card, .no-print, .modal-backdrop, #dailyViewContainer { display: none !important; }
+    .print-only { display: block !important; }
+    #panelTimetable:not(.hidden) #gridViewContainer { display: block !important; }
+    main { max-width: 100%; margin: 0; padding: 0; gap: 3px; }
+    .print-header {
+      border-bottom: 1.5px solid var(--navy);
+      padding-bottom: 3px;
+      margin-bottom: 2px;
+      display: flex !important;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .ph-row1 {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 9.5pt;
+      font-weight: 800;
+      color: var(--navy);
+    }
+    .ph-row2 {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 12px;
+      align-items: center;
+      font-size: 7.5pt;
+      font-weight: 700;
+      color: #1f2937;
+    }
+    .ph-remark-clash { color: #b91c1c; }
+    .ph-remark-res { color: #166534; }
+    .ph-remark-info { color: #1e40af; }
+    .legend-bar {
+      box-shadow: none;
+      border-color: #94a3b8;
+      border-radius: 4px;
+      padding: 2px 6px;
+      font-size: 6.4pt;
+      gap: 2px 9px;
+    }
+    .leg-swatch { width: 9px; height: 9px; border-radius: 2px; }
+    .grid-card {
+      box-shadow: none;
+      border-color: #94a3b8;
+      border-radius: 4px;
+      margin-top: 2px !important;
+      overflow: visible !important;
+    }
+    .table-scroll { overflow: visible !important; }
+    table.tt-grid {
+      width: 100%;
+      min-width: 0;
+      font-size: 6.3pt;
+      line-height: 1.12;
+    }
+    table.tt-grid th, table.tt-grid td {
+      padding: 1.8px 2px;
+      border-color: #94a3b8;
+    }
+    table.tt-grid thead th {
+      padding: 3px 2px;
+      font-size: 6.5pt;
+      line-height: 1.15;
+    }
+    table.tt-grid th.col-time, table.tt-grid td.col-time {
+      position: static;
+      width: 72px;
+      font-size: 6pt;
+    }
+    table.tt-grid td.col-time div {
+      font-size: 5.7pt !important;
+      line-height: 1.1;
+    }
+    table.tt-grid th.col-total, table.tt-grid td.col-total {
+      width: 34px;
+      font-size: 6.3pt;
+    }
+    .flag-badge, .spec-badge {
+      font-size: 5.2pt;
+      padding: 0 3px;
+      margin-top: 1px;
+    }
+    .cell-lines { line-height: 1.12; }
+    tr.row-daily-invig td { font-size: 5.8pt; line-height: 1.1; }
+    .notes-card {
+      box-shadow: none;
+      border-color: #94a3b8;
+      border-radius: 4px;
+      padding: 3px 6px;
+      font-size: 6.1pt;
+      line-height: 1.16;
+      gap: 1px;
+    }
     * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
   }
 </style>
@@ -798,6 +887,8 @@
     </div>
     <div class="teacher-chips" id="teacherChips"></div>
   </section>
+
+  <section class="print-only print-header" id="printHeader"></section>
 
   <section class="summary-card" id="summaryCard"></section>
 
@@ -1146,6 +1237,20 @@ function renderSummary() {
   const fourthKpi = t.clashCount > 0
     ? `<div class="kpi kpi-red"><span class="kpi-label">${L.kpiClash}</span><span class="kpi-val tabular">${t.clashCount}</span><span class="kpi-sub">${L.kpiClashSub}</span></div>`
     : `<div class="kpi"><span class="kpi-label">${L.kpiSuspended}</span><span class="kpi-val tabular">${t.suspendedCount}</span><span class="kpi-sub">${L.kpiSuspendedSub}</span></div>`;
+
+  document.getElementById("printHeader").innerHTML = `
+    <div class="ph-row1">
+      <span>${esc(L.appTitle)}</span>
+      <span style="font-size:7.5pt;color:#64748b;">[${esc(L.draft)}]</span>
+    </div>
+    <div class="ph-row2">
+      <span>${esc(L.teacherLabel)}：${esc(t.code)}${t.homeroom ? ` (${esc(t.homeroom)})` : ""}</span>
+      <span>｜ ${esc(L.kpiLessons)}：${t.totalLessons}</span>
+      <span>｜ ${esc(L.kpiInvig)}：${t.totalInvig} (${esc(L.kpiChiefSub(chiefCount))})</span>
+      ${reserve.length > 0 ? `<span>｜ ${esc(L.kpiReserve)}：${reserve.length}</span>` : ""}
+      ${t.remark ? `<span class="${t.clashCount > 0 ? "ph-remark-clash" : (t.totalReserve > 0 && t.code !== "LYT2" && t.code !== "TKL" && t.code !== "YWY" ? "ph-remark-res" : "ph-remark-info")}">｜ ${t.clashCount > 0 ? "⚠️ " : ""}${esc(t.remark[state.lang])}</span>` : ""}
+    </div>
+  `;
 
   document.getElementById("summaryCard").innerHTML = `
     <div class="summary-top">
