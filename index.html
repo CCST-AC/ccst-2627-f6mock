@@ -754,16 +754,18 @@
   }
 
   @media print {
-    @page { size: A4 landscape; margin: 5mm 6mm; }
-    body { background: #fff; font-size: 7pt; }
+    @page { size: A4 landscape; margin: 6mm 7mm; }
+    html, body { min-height: 195mm; margin: 0; padding: 0; background: #fff; font-size: 7pt; }
     header.topbar, .quick-grid-panel, .tabs-bar, .summary-card, .no-print, .modal-backdrop, #dailyViewContainer { display: none !important; }
     .print-only { display: block !important; }
-    #panelTimetable:not(.hidden) #gridViewContainer { display: block !important; }
-    main { max-width: 100%; margin: 0; padding: 0; gap: 3px; }
+    main { max-width: 100%; min-height: 195mm; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 3px; }
+    #panelTimetable:not(.hidden) { flex: 1; display: flex; flex-direction: column; }
+    #panelTimetable:not(.hidden) #gridViewContainer { flex: 1; display: flex !important; flex-direction: column; margin-top: 3px !important; }
+    #panelTimetable:not(.hidden) .table-scroll { flex: 1; display: flex; flex-direction: column; overflow: visible !important; }
     .print-header {
       border-bottom: 1.5px solid var(--navy);
       padding-bottom: 3px;
-      margin-bottom: 2px;
+      margin-bottom: 1px;
       display: flex !important;
       flex-direction: column;
       gap: 2px;
@@ -772,16 +774,16 @@
       display: flex;
       justify-content: space-between;
       align-items: baseline;
-      font-size: 9.5pt;
+      font-size: 10.5pt;
       font-weight: 800;
       color: var(--navy);
     }
     .ph-row2 {
       display: flex;
       flex-wrap: wrap;
-      gap: 4px 12px;
+      gap: 3px 10px;
       align-items: center;
-      font-size: 7.5pt;
+      font-size: 7.8pt;
       font-weight: 700;
       color: #1f2937;
     }
@@ -792,62 +794,64 @@
       box-shadow: none;
       border-color: #94a3b8;
       border-radius: 4px;
-      padding: 2px 6px;
-      font-size: 6.4pt;
-      gap: 2px 9px;
+      padding: 2.5px 7px;
+      font-size: 6.7pt;
+      gap: 2px 10px;
     }
-    .leg-swatch { width: 9px; height: 9px; border-radius: 2px; }
+    .leg-swatch { width: 10px; height: 10px; border-radius: 2px; }
     .grid-card {
       box-shadow: none;
       border-color: #94a3b8;
       border-radius: 4px;
-      margin-top: 2px !important;
+      margin-top: 3px !important;
       overflow: visible !important;
     }
     .table-scroll { overflow: visible !important; }
     table.tt-grid {
       width: 100%;
       min-width: 0;
-      font-size: 6.3pt;
-      line-height: 1.12;
+      flex: 1;
+      height: 100%;
+      font-size: 6.6pt;
+      line-height: 1.13;
     }
     table.tt-grid th, table.tt-grid td {
-      padding: 1.8px 2px;
+      padding: 2px 2px;
       border-color: #94a3b8;
     }
     table.tt-grid thead th {
-      padding: 3px 2px;
-      font-size: 6.5pt;
-      line-height: 1.15;
+      padding: 3.5px 2px;
+      font-size: 6.9pt;
+      line-height: 1.16;
     }
     table.tt-grid th.col-time, table.tt-grid td.col-time {
       position: static;
-      width: 72px;
-      font-size: 6pt;
+      width: 78px;
+      font-size: 6.4pt;
     }
     table.tt-grid td.col-time div {
-      font-size: 5.7pt !important;
-      line-height: 1.1;
+      font-size: 5.9pt !important;
+      line-height: 1.12;
     }
     table.tt-grid th.col-total, table.tt-grid td.col-total {
-      width: 34px;
-      font-size: 6.3pt;
+      width: 36px;
+      font-size: 6.7pt;
     }
     .flag-badge, .spec-badge {
-      font-size: 5.2pt;
-      padding: 0 3px;
+      font-size: 5.4pt;
+      padding: 0.5px 3px;
       margin-top: 1px;
     }
     .cell-lines { line-height: 1.12; }
-    tr.row-daily-invig td { font-size: 5.8pt; line-height: 1.1; }
+    tr.row-daily-invig td { font-size: 5.8pt; line-height: 1.09; }
     .notes-card {
       box-shadow: none;
       border-color: #94a3b8;
       border-radius: 4px;
-      padding: 3px 6px;
-      font-size: 6.1pt;
-      line-height: 1.16;
-      gap: 1px;
+      padding: 3.5px 7px;
+      font-size: 6.5pt;
+      line-height: 1.2;
+      gap: 1.5px;
     }
     * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
   }
