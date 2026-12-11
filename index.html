@@ -402,6 +402,10 @@
     box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
     overflow: hidden;
   }
+  #gridViewContainer.grid-card {
+    border: none;
+    border-radius: 6px;
+  }
   .table-scroll {
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
@@ -410,6 +414,7 @@
     width: 100%;
     min-width: 100%;
     border-collapse: collapse;
+    border: 2px solid #5b7aa6;
     table-layout: auto;
     font-size: 0.74rem;
   }
@@ -423,6 +428,7 @@
   table.tt-grid thead th {
     background: var(--navy);
     color: #fff;
+    border-color: rgba(255, 255, 255, 0.22);
     font-weight: 700;
     padding: 7px 4px;
     font-size: 0.79rem;
@@ -433,7 +439,7 @@
     white-space: nowrap;
   }
   table.tt-grid thead th.th-special {
-    background: #274c7d;
+    background: var(--navy);
   }
   .flag-badge {
     display: inline-block;
@@ -465,12 +471,16 @@
     position: sticky;
     left: 0;
     z-index: 2;
-    border-right: 2px solid #cbd5e1;
+    border-left: 2px solid #5b7aa6 !important;
+  }
+  table.tt-grid td.col-time {
+    border-right: 2px solid #5b7aa6 !important;
   }
   table.tt-grid thead th.col-time {
-    background: var(--navy-dark);
+    background: var(--navy);
     color: #fff;
     z-index: 3;
+    border-right: 2px solid #5b7aa6 !important;
   }
   table.tt-grid th.col-total, table.tt-grid td.col-total {
     width: 1%;
@@ -478,10 +488,15 @@
     padding: 5px 6px;
     background: #f8fafc;
     font-weight: 700;
+    border-right: 2px solid #5b7aa6 !important;
+  }
+  table.tt-grid td.col-total {
+    border-left: 2px solid #5b7aa6 !important;
   }
   table.tt-grid thead th.col-total {
-    background: var(--navy-dark);
+    background: var(--navy);
     color: #fff;
+    border-left: 2px solid #5b7aa6 !important;
   }
 
   /* Cell Types */
@@ -533,10 +548,15 @@
     font-weight: 700;
     letter-spacing: 0.03em;
   }
-  table.tt-grid thead th.wg-1, table.tt-grid thead th.wg-3 { background: #132847; color: #e2e8f0; }
-  table.tt-grid thead th.wg-2 { background: #234678; color: #ffffff; }
-  table.tt-grid thead th.week-sep { border-right: 2px solid rgba(255, 255, 255, 0.55) !important; }
-  table.tt-grid td.week-sep { border-right: 2px solid #1b365d !important; }
+  table.tt-grid thead th.wg-1, table.tt-grid thead th.wg-2, table.tt-grid thead th.wg-3 { background: var(--navy); color: #fff; }
+  table.tt-grid thead th.week-sep { border-right: 2px solid #5b7aa6 !important; }
+  table.tt-grid td.week-sep { border-right: 2px solid #5b7aa6 !important; }
+  table.tt-grid thead tr:first-child th { border-top: 2px solid #5b7aa6 !important; }
+  table.tt-grid thead tr:nth-child(2) th { border-top: 2px solid #5b7aa6 !important; }
+  table.tt-grid tbody tr:first-child td { border-top: 2px solid #5b7aa6 !important; }
+  table.tt-grid tbody tr.row-break-top td { border-top: 2px solid #5b7aa6 !important; }
+  table.tt-grid tbody tr.row-daily-invig td { border-top: 2px solid #5b7aa6 !important; }
+  table.tt-grid tbody tr:last-child td { border-bottom: 2px solid #5b7aa6 !important; }
   .week-pill-sep { width: 2px; background: rgba(27, 54, 93, 0.35); border-radius: 2px; margin: 4px 3px; align-self: stretch; }
 
   tr.row-summary td {
@@ -857,11 +877,16 @@
       margin-top: 3px !important;
       overflow: visible !important;
     }
+    #gridViewContainer.grid-card {
+      border: none !important;
+      border-radius: 0 !important;
+    }
     .table-scroll { overflow: visible !important; }
     table.tt-grid {
       width: 100%;
       min-width: 0;
       table-layout: auto;
+      border: 2px solid #5b7aa6;
       flex: 1;
       height: 100%;
       font-size: 6.0pt;
@@ -869,12 +894,13 @@
     }
     table.tt-grid th, table.tt-grid td {
       padding: 2px 2px;
-      border-color: #94a3b8;
+      border: 0.5pt solid #94a3b8;
     }
     table.tt-grid thead th {
       padding: 3px 2px;
       font-size: 6.4pt;
       line-height: 1.15;
+      border-color: rgba(255, 255, 255, 0.30);
     }
     table.tt-grid th.col-time, table.tt-grid td.col-time {
       position: static;
@@ -897,8 +923,13 @@
       font-size: 6.1pt;
       line-height: 1.14;
     }
-    table.tt-grid thead th.week-sep { border-right: 2px solid rgba(255, 255, 255, 0.65) !important; }
-    table.tt-grid td.week-sep { border-right: 2px solid #1b365d !important; }
+    table.tt-grid thead tr:first-child th { border-top: 2px solid #5b7aa6 !important; }
+    table.tt-grid thead tr:nth-child(2) th { border-top: 2px solid #5b7aa6 !important; }
+    table.tt-grid thead th.week-sep,
+    table.tt-grid thead th.col-time { border-right: 2px solid #5b7aa6 !important; }
+    table.tt-grid thead th.col-total { border-left: 2px solid #5b7aa6 !important; }
+    table.tt-grid td.week-sep { border-right: 2px solid #5b7aa6 !important; }
+    table.tt-grid tbody tr.row-break-top td { border-top: 2px solid #5b7aa6 !important; }
     table.tt-grid th.col-total, table.tt-grid td.col-total {
       width: 1%;
       white-space: nowrap;
@@ -1455,7 +1486,8 @@ function renderTimetableGrid() {
     const pm = APP_DATA.periods[pIdx];
     const pName = state.lang === "en" ? pm.en : pm.zh;
     const specLabel = state.lang === "en" ? `Spec. ${pm.spec}` : `特別 ${pm.spec}`;
-    html += `<tr><td class="col-time tabular"><div>${esc(pName)}</div><div style="font-weight:500;font-size:0.73rem;"><span class="time-nowrap">${esc(pm.reg)}</span></div><div class="spec-time-text">(${esc(specLabel)})</div></td>`;
+    const breakCls = (pIdx === 1 || pIdx === 3 || pIdx === 5 || pIdx === 7) ? ` class="row-break-top"` : "";
+    html += `<tr${breakCls}><td class="col-time tabular"><div>${esc(pName)}</div><div style="font-weight:500;font-size:0.73rem;"><span class="time-nowrap">${esc(pm.reg)}</span></div><div class="spec-time-text">(${esc(specLabel)})</div></td>`;
 
     for (let dIdx = 0; dIdx < 11; dIdx++) {
       const cell = t.rows[pIdx][dIdx];
